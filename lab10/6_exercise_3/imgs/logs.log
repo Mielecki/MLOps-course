@@ -1,0 +1,231 @@
+❯ terraform apply
+
+Terraform used the selected providers to generate the following
+execution plan. Resource actions are indicated with the following
+symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # random_id.bucket_suffix[0] will be created
+  + resource "random_id" "bucket_suffix" {
+      + b64_std     = (known after apply)
+      + b64_url     = (known after apply)
+      + byte_length = 6
+      + dec         = (known after apply)
+      + hex         = (known after apply)
+      + id          = (known after apply)
+      + keepers     = {
+          + "bucket_name_prefix" = "exercise-3"
+        }
+    }
+
+  # random_id.bucket_suffix[1] will be created
+  + resource "random_id" "bucket_suffix" {
+      + b64_std     = (known after apply)
+      + b64_url     = (known after apply)
+      + byte_length = 6
+      + dec         = (known after apply)
+      + hex         = (known after apply)
+      + id          = (known after apply)
+      + keepers     = {
+          + "bucket_name_prefix" = "exercise-3"
+        }
+    }
+
+  # module.s3_us_east_1.aws_s3_bucket.this will be created
+  + resource "aws_s3_bucket" "this" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = (known after apply)
+      + bucket_domain_name          = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = false
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = (known after apply)
+      + request_payer               = (known after apply)
+      + tags_all                    = (known after apply)
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # module.s3_us_east_1.aws_s3_bucket_lifecycle_configuration.this will be created
+  + resource "aws_s3_bucket_lifecycle_configuration" "this" {
+      + bucket                                 = (known after apply)
+      + expected_bucket_owner                  = (known after apply)
+      + id                                     = (known after apply)
+      + transition_default_minimum_object_size = "all_storage_classes_128K"
+
+      + rule {
+          + id     = "transition-to-glacier"
+          + status = "Enabled"
+            # (1 unchanged attribute hidden)
+
+          + filter {
+                # (1 unchanged attribute hidden)
+            }
+
+          + transition {
+              + days          = 90
+              + storage_class = "GLACIER"
+            }
+        }
+    }
+
+  # module.s3_us_east_1.aws_s3_bucket_versioning.this will be created
+  + resource "aws_s3_bucket_versioning" "this" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # module.s3_us_west_2.aws_s3_bucket.this will be created
+  + resource "aws_s3_bucket" "this" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = (known after apply)
+      + bucket_domain_name          = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = false
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = (known after apply)
+      + request_payer               = (known after apply)
+      + tags_all                    = (known after apply)
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # module.s3_us_west_2.aws_s3_bucket_lifecycle_configuration.this will be created
+  + resource "aws_s3_bucket_lifecycle_configuration" "this" {
+      + bucket                                 = (known after apply)
+      + expected_bucket_owner                  = (known after apply)
+      + id                                     = (known after apply)
+      + transition_default_minimum_object_size = "all_storage_classes_128K"
+
+      + rule {
+          + id     = "transition-to-glacier"
+          + status = "Enabled"
+            # (1 unchanged attribute hidden)
+
+          + filter {
+                # (1 unchanged attribute hidden)
+            }
+
+          + transition {
+              + days          = 30
+              + storage_class = "GLACIER"
+            }
+        }
+    }
+
+  # module.s3_us_west_2.aws_s3_bucket_versioning.this will be created
+  + resource "aws_s3_bucket_versioning" "this" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+Plan: 8 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + bucket_arns    = {
+      + us-east-1 = (known after apply)
+      + us-west-2 = (known after apply)
+    }
+  + bucket_regions = (known after apply)
+╷
+│ Warning: Reference to undefined provider
+│
+│   on s3.tf line 23, in module "s3_us_west_2":
+│   23:     aws = aws.us_west_2
+│
+│ There is no explicit declaration for local provider name "aws"
+│ in module.s3_us_west_2, so Terraform is assuming you mean to
+│ pass a configuration for "hashicorp/aws".
+│
+│ If you also control the child module, add a required_providers
+│ entry named "aws" with the source address "hashicorp/aws".
+╵
+
+Do you want to perform these actions?
+  Terraform will perform the actions described above.
+  Only 'yes' will be accepted to approve.
+
+  Enter a value: yes
+
+random_id.bucket_suffix[1]: Creating...
+random_id.bucket_suffix[0]: Creating...
+random_id.bucket_suffix[1]: Creation complete after 0s [id=zb1NzeLp]
+random_id.bucket_suffix[0]: Creation complete after 0s [id=eNzQQMdi]
+module.s3_us_east_1.aws_s3_bucket.this: Creating...
+module.s3_us_west_2.aws_s3_bucket.this: Creating...
+╷
+│ Error: reading S3 Bucket (exercise-3-us-east-1-78dcd040c762) object lock configuration: operation error S3: GetObjectLockConfiguration, https response error StatusCode: 403, RequestID: EPFKSFEJ9NFH4CED, HostID: ZK1QO0u1ducCHzdhpBJ3tgfXTVevWbaVip9OdKk8p6v+aeSn6GMWcX7Lg0needXvFWVnErZZeP7Fom8qGFXaEi+UyKpFeu05, api error AccessDenied: User: arn:aws:sts::587260017669:assumed-role/voclabs/user5773787=414454@student.agh.edu.pl is not authorized to perform: s3:GetBucketObjectLockConfiguration on resource: "arn:aws:s3:::exercise-3-us-east-1-78dcd040c762" with an explicit deny in a service control policy: arn:aws:organizations::953348734861:policy/o-ltupnvxsqt/service_control_policy/p-b6sbea9w
+│
+│   with module.s3_us_east_1.aws_s3_bucket.this,
+│   on modules/s3_bucket/main.tf line 1, in resource "aws_s3_bucket" "this":
+│    1: resource "aws_s3_bucket" "this" {
+│
+╵
+╷
+│ Error: reading S3 Bucket (exercise-3-us-west-2-cdbd4dcde2e9) object lock configuration: operation error S3: GetObjectLockConfiguration, https response error StatusCode: 403, RequestID: 5VKVQ09FM2E33R6Y, HostID: q/Vh1wd2YehGxamBos6D/eZoLFe+y6LvkkBi76b9LwtAQvqPkOinZ/GPjT62n74KLZ4yMvBDaiYHY5BVO1IMtI3/XXtaAm00, api error AccessDenied: User: arn:aws:sts::587260017669:assumed-role/voclabs/user5773787=414454@student.agh.edu.pl is not authorized to perform: s3:GetBucketObjectLockConfiguration on resource: "arn:aws:s3:::exercise-3-us-west-2-cdbd4dcde2e9" with an explicit deny in a service control policy: arn:aws:organizations::953348734861:policy/o-ltupnvxsqt/service_control_policy/p-b6sbea9w
+│
+│   with module.s3_us_west_2.aws_s3_bucket.this,
+│   on modules/s3_bucket/main.tf line 1, in resource "aws_s3_bucket" "this":
+│    1: resource "aws_s3_bucket" "this" {
+│
+╵
